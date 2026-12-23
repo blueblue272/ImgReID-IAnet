@@ -61,9 +61,7 @@ python main.py --cfg configs/ianet_msmt17.yaml --root datasets/MSMT17 --gpu 0 \
   --eval --resume runs/msmt17/ianet-ce-triplet-single/checkpoint_ep60.pth.tar
 ```
 
-Use `checkpoint_ep60.pth.tar` to evaluate the final epoch. The trainer
-also records the checkpoint with the highest evaluated Rank-1 as
-`best_model.pth.tar`.
+
 
 ## Citation
 
@@ -75,3 +73,10 @@ booktitle = {CVPR},
 year = {2019}
 }
 ```
+
+## Checkpoint policy
+
+The trainer keeps numbered checkpoints and updates `last.pth.tar` at each
+scheduled save, including the final epoch. Evaluation with `--eval`
+loads `last.pth.tar` from the run directory unless you specify `--resume`.
+Test metrics are for reporting only. They do not determine which weights are saved.
